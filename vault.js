@@ -41,7 +41,34 @@
     if (window.history && window.history.replaceState) window.history.replaceState(null, '', hash);
     else window.location.hash = hash;
   }
+  var conclusion = document.getElementById('choose-conclusion');
+  if (conclusion) conclusion.onclick = function () {
+    if (!key || conclusion.disabled) return;
+    var session = generation, currentKey = key;
+    conclusion.disabled = true;
+    hubMessage.textContent = 'Abriendo la presentación de producto…';
+    fetch('conclusion.txt', {cache:'no-store'}).then(function(r){
+      if(!r.ok) throw Error('download');
+      return r.text();
+    }).then(function(data){
+      return decrypt(base64(data.trim()).buffer,currentKey,'conclusion.txt');
+    }).then(function(bytes){
+      if(session !== generation || !key || hub.hidden) return;
+      var frame = document.createElement('iframe');
+      frame.id='conclusion-frame';
+      frame.title='Conclusión E²S';
+      frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:white;z-index:99999';
+      frame.srcdoc=decode(bytes);
+      frame.onload=function(){frame.contentWindow.focus();};
+      hubMessage.textContent='';
+      document.body.appendChild(frame);
+    }).catch(function(){
+      if(session===generation) hubMessage.textContent='No se pudo abrir la conclusión. Recarga la página y vuelve a intentarlo.';
+    }).then(function(){conclusion.disabled=false;});
+  };
   function closeCurrent() {
+    var frame=document.getElementById('conclusion-frame');
+    if(frame) frame.remove();
     if (!document.getElementById('presentation').hidden && /^#[1-9][0-9]*$/.test(window.location.hash)) presentationHash = window.location.hash;
     if (window.stopPresentation) window.stopPresentation();
     if (window.DevelopmentPresentation) window.DevelopmentPresentation.close();
