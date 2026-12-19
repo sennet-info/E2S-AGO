@@ -42,6 +42,68 @@
         </button>
       </div>
       <button id="choose-conclusion" type="button" style="display:block;width:100%;margin:16px 0;padding:16px;background:#b83324;color:white;border:0;border-radius:12px;font:700 21px system-ui;cursor:pointer">conclusion E2S <span aria-hidden="true"> →</span></button>
+      <button type="button" id="speOpen" style="display:block;width:100%;padding:15px 8px;border:2px solid #b83324;color:#a52c20;border-radius:12px;background:white;font:700 18px system-ui;cursor:pointer">Estudio alimentación PoE SPE →</button>
+<dialog id="speStudy" aria-labelledby="speTitle">
+<style>
+#speStudy{position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:18px;width:min(850px,95vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:#fff;color:#212121;font:17px/1.53 system-ui;text-align:left}
+#speStudy::backdrop{background:#101820ba}
+#speStudy article{padding:0 5% 32px}
+#speStudy .bar{position:sticky;top:0;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 5%;border-bottom:1px solid #ddd;color:#a53020;font-weight:700;font-size:14px}
+#speStudy button{padding:10px 14px;border:0;border-radius:10px;background:#ae3022;color:white;font:inherit;cursor:pointer}
+#speStudy h2{font:750 clamp(26px,4vw,40px)/1.12 system-ui;margin:24px 0 14px}
+#speStudy h3{font:bold 22px/1.2 system-ui;margin:30px 0 10px}
+#speStudy p{margin:12px 0;font:inherit;color:inherit}
+#speStudy .panel{background:#fff2ec;border-radius:12px;padding:16px;margin:16px 0}
+#speStudy .line{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin:10px 0}
+#speStudy .line b{background:#213d50;color:white;border-radius:7px;padding:9px}
+#speStudy .line span{flex:1;text-align:center;border-bottom:3px solid currentColor}
+#speStudy input{width:100%;accent-color:#b83324}
+#speStudy a{color:#a53020;text-decoration:underline}
+</style>
+<div class="bar">E²S · Abierto a estudio<button type="button" id="speClose">Cerrar ×</button></div>
+<article>
+<h2 id="speTitle">¿Puede un solo par alimentar toda la cadena?</h2>
+<p>El mismo par de cobre puede transportar datos y energía hasta un equipo. Para alimentar también al siguiente hay que diseñar cómo se entrega esa energía en cada salto.</p>
+<h3>Qué ocurre en el «cosido» de equipos</h3>
+<p>En 10BASE-T1L cada tramo une dos puertos. Aunque el cableado parezca un bus, cada controlador recibe las tramas Ethernet y las reenvía por su segundo puerto.</p>
+<div class="panel">
+<strong>Datos · Conmutación activa</strong>
+<div class="line" style="color:#17665f"><b>Origen</b><span>↔</span><b>Equipo A</b><span>↔</span><b>Equipo B</b></div>
+<strong>Energía · Sin reenvío eléctrico</strong>
+<div class="line" style="color:#ae3022"><b>Fuente</b><span>→</span><b>Equipo A</b><span style="border-bottom-style:dashed">×</span><b>Equipo B</b></div>
+El segundo equipo necesita alimentación local o una salida de potencia en A. El esquema supone que A permanece encendido.</div>
+<p>El PoE convencional de RJ45 y la alimentación sobre un solo par (PoDL o SPoE) requieren interfaces diferentes. En SPoE, la fuente (PSE) y el receptor (PD) deben ser compatibles en tensión y clase de potencia. Un switch de datos como el ADIN2111 por sí solo no transfiere corriente entre puertos.</p>
+<p>Para alimentar en cascada se puede combinar una entrada PD y una salida PSE con control de potencia, protección y conversión. Cada nodo consume parte de lo recibido. El primer tramo soporta la demanda de toda la cadena y un fallo intermedio puede dejar sin servicio a los equipos posteriores.</p>
+<h3>¿Qué cambia al pasar de 100 a 200 m?</h3>
+<p>La corriente recorre dos conductores. Al duplicar la longitud con la misma sección y corriente, se duplican tanto la caída de tensión como la potencia disipada. Un enlace de datos de hasta 1 km en cable adecuado no garantiza potencia útil a esa distancia.</p>
+<div class="panel">
+<label for="speLength">Longitud del tramo · <b id="speMeters">200 m</b></label>
+<input id="speLength" type="range" min="50" max="1000" step="50" value="200">
+<p id="speResult" aria-live="polite"></p>
+<small>Ejemplo teórico a corriente fija con 50 V de salida, 0,20 A y cobre de 0,5 mm² a 20 °C. R = 2 × longitud × 0,0175 / sección. Caída = I × R. Pérdida = I² × R.</small>
+</div>
+<p>A 100 m se pierden 0,70 V y 0,14 W. A 200 m se pierden 1,40 V y 0,28 W. Estas distancias por sí solas no descartan SPoE. Con un convertidor de potencia constante, la corriente aumenta al bajar la tensión. También influyen la temperatura, los conectores y los picos de arranque.</p>
+<h3>Opciones para el producto final</h3>
+<p><b>Cadena con 24 V locales.</b> Permite coser los datos sin acumular consumos en el primer par. Requiere alimentación disponible en cada cuadro.</p>
+<p><b>Estrella SPoE.</b> Un puerto y un tendido por receptor. La clase 11 admite hasta 3,2 W en el receptor y la 14 hasta 20 W antes de la conversión local. Hay que comprobar también el límite conjunto del switch y el coste por puerto.</p>
+<p><b>Cadena con reenvío de energía.</b> Ahorra tomas locales si hay potencia suficiente. Añade componentes, pérdidas, disipación y pruebas de arranque y recuperación en cada salto.</p>
+<div class="panel"><strong>Decisión abierta</strong><p>Antes de incluir SPoE de serie, medir el consumo máximo del procesador, radio y periféricos. Ensayar tramos de 100 y 200 m con el cable real y varios nodos, registrar la tensión mínima en el último equipo y comprobar qué ocurre al reiniciar un nodo intermedio. Comparar el coste instalado con la alimentación local.</p></div>
+<small>Documentación de Analog Devices · <a href="https://www.analog.com/en/resources/reference-designs/circuits-from-the-lab/CN0575.html" target="_blank" rel="noopener">Clases SPoE</a> · <a href="https://www.analog.com/en/resources/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADIN2111D1Z.html" target="_blank" rel="noopener">Reenvío en cadena</a></small>
+</article></dialog>
+<script>
+(function(){
+const el=id=>document.getElementById('spe'+id), d=el('Study'), slider=el('Length');
+el('Open').onclick=()=>{d.showModal();d.scrollTop=0};
+el('Close').onclick=()=>d.close();
+const fmt=x=>x.toFixed(2).replace('.',',');
+function update(){
+const m=Number(slider.value),r=.07*m;
+el('Meters').textContent=m+' m';
+el('Result').textContent=fmt(r)+' Ω de bucle · '+fmt(.2*r)+' V de caída · '+fmt(.04*r)+' W perdidos en el cable · '+fmt(50-.2*r)+' V en el receptor';
+}
+slider.oninput=update;update();
+})();
+</script>
       <p id="hub-message" class="hub-message" role="status" aria-live="polite"></p>
       <p class="hub-footnote">Puedes cambiar de recorrido desde el menú principal.</p>
     </div>
