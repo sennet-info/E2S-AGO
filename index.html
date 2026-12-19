@@ -83,6 +83,30 @@ El segundo equipo necesita alimentación local o una salida de potencia en A. El
 <small>Ejemplo teórico a corriente fija con 50 V de salida, 0,20 A y cobre de 0,5 mm² a 20 °C. R = 2 × longitud × 0,0175 / sección. Caída = I × R. Pérdida = I² × R.</small>
 </div>
 <p>A 100 m se pierden 1,40 V y 0,28 W. A 200 m se pierden 2,80 V y 0,56 W. Estas distancias por sí solas no descartan SPoE. Con un convertidor de potencia constante, la corriente aumenta al bajar la tensión. También influyen la temperatura, los conectores y los picos de arranque.</p>
+<h3>¿Cuánto cuesta alimentar un hotel por SPE?</h3>
+<p>En estrella, cada controlador ocupa un puerto dedicado. Estos precios de referencia en España son para una unidad, sin IVA. Las fotografías proceden de los fabricantes.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px">
+<div style="border:1px solid #d6d6d6;border-radius:14px;padding:16px;overflow-wrap:anywhere"><img src="spe-p.webp" alt="Switch SPE Phoenix Contact FL SWITCH 2303-8SP1 · 1278397" style="display:block;width:100%;height:174px;object-fit:contain"><strong>Phoenix Contact</strong><br><small>FL SWITCH 2303-8SP1 · 1278397</small><p>8 puertos SPE · 814,27 €</p><strong style="font-size:21px;color:#a53020">101,78 €/puerto SPE</strong><p>Clase 11 · hasta 3,2 W en el receptor.</p><a target="_blank" rel="noopener" href="https://es.rs-online.com/web/p/hubs-ethernet/0519913">RS España ↗</a></div><div style="border:1px solid #d6d6d6;border-radius:14px;padding:16px;overflow-wrap:anywhere"><img src="spe-w.webp" alt="Switch SPE Weidmüller IE-SW-SPE05-4T1LMPODL-1TX · 3012120000" style="display:block;width:100%;height:174px;object-fit:contain"><strong>Weidmüller</strong><br><small>IE-SW-SPE05-4T1LMPODL-1TX · 3012120000</small><p>4 puertos SPE · 822,70 €</p><strong style="font-size:21px;color:#a53020">205,68 €/puerto SPE</strong><p>Clases 10 a 14 · hasta 20 W en el receptor en clase 14.</p><a target="_blank" rel="noopener" href="https://www.digikey.es/es/products/detail/weidm%C3%BCller/3012120000/26822632">DigiKey España ↗</a></div></div>
+<p>Si el controlador con su periferia supera 3,2 W en la entrada, el Phoenix queda descartado. El Weidmüller dispone de 80 W totales. Cuatro salidas de clase 14 a plena carga requerirían 120 W en origen, por lo que hay que verificar cuántas admite simultáneamente.</p>
+<div class="panel"><label for="hotelCount"><b>Controladores del hotel · <output id="hotelN">40</output></b></label>
+<input id="hotelCount" type="range" min="1" max="200" value="40">
+<div id="hotelBudget" aria-live="polite"></div>
+<small>Solo switches, agrupando los equipos sin restricciones de planta y redondeando al alza el número de switches. Desde 10 unidades Weidmüller se aplica el precio de referencia de 751,174 € por switch. Confirmar tarifa y potencia antes de presupuestar.</small></div>
+<p>El coste por equipo incluye los puertos libres. Si cada planta necesita su propio switch, hay que redondear por planta. A esta inversión se suman fuentes, cableado, conectores, electrónica receptora y mano de obra. Para decidir si compensa, comparar el total con el coste de coser los datos y disponer de 24 V locales.</p>
+<script>
+(()=>{
+const slider=document.getElementById('hotelCount'), eur=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',useGrouping:true});
+function recalc(){
+const n=Number(slider.value);
+document.getElementById('hotelN').textContent=n;
+document.getElementById('hotelBudget').innerHTML=[['Phoenix Contact',8,814.27],['Weidmüller',4,n>36?751.174:822.70]].map(([name,ports,price])=>{
+const qty=Math.ceil(n/ports),cost=qty*price;
+return '<p><b>'+name+' · '+qty+(qty===1?' switch':' switches')+'</b><br><strong style="font-size:24px;color:#a53020">'+eur.format(cost)+'</strong><br>'+eur.format(cost/n)+' por equipo · '+(qty*ports-n)+' puertos libres</p>';
+}).join('');
+}
+slider.oninput=recalc;recalc();
+})();
+</script>
 <h3>Opciones para el producto final</h3>
 <p><b>Cadena con 24 V locales.</b> Permite coser los datos sin acumular consumos en el primer par. Requiere alimentación disponible en cada cuadro.</p>
 <p><b>Estrella SPoE.</b> Un puerto y un tendido por receptor. La clase 11 admite hasta 3,2 W en el receptor y la 14 hasta 20 W antes de la conversión local. Hay que comprobar también el límite conjunto del switch y el coste por puerto.</p>
