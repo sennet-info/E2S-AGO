@@ -92,6 +92,18 @@ El segundo equipo necesita alimentación local o una salida de potencia en A. El
 <p>Compara la inversión inicial sin IVA para el mismo hotel. Los costes de instalación son <b>supuestos ilustrativos</b>. Sustitúyelos por los del proyecto. Se excluyen el controlador base y la infraestructura común.</p>
 <div class="panel" id="hotelCalc"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end"><label style="min-width:0;font-weight:600">Plantas<input id="hotelFloors" type="number" inputmode="numeric" min="1" max="1000" step="1" value="4" style="display:block;box-sizing:border-box;font:18px system-ui;background:white;color:#222;padding:9px;border:1px solid #999;border-radius:8px"></label><label style="min-width:0;font-weight:600">Equipos por planta<input id="hotelCount" type="number" inputmode="numeric" min="1" max="1000" step="1" value="10" style="display:block;box-sizing:border-box;font:18px system-ui;background:white;color:#222;padding:9px;border:1px solid #999;border-radius:8px"></label></div>
 <p><strong><output id="hotelN">40</output> equipos en total</strong></p><small>Se supone el mismo número de equipos en cada planta y un cuadro independiente por planta.</small>
+<style>
+#hotelMap{margin:18px -8px;color:#183346;font:15px/1.4 system-ui}
+#hotelMap select{display:block;width:100%;padding:10px;border:1px solid #809199;background:white;color:inherit;font:inherit;border-radius:8px;margin:6px 0 12px}
+#hotelBlocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,274px),1fr));gap:12px}
+#hotelBlocks section{background:white;border:1px solid #cad6db;border-radius:10px;overflow:hidden}
+#hotelBlocks header{position:static;padding:11px;color:white;display:block;height:auto}
+#hotelBlocks svg{display:block;width:100%;height:auto}
+#hotelBlocks footer{position:static;padding:10px;display:block;background:white;color:inherit}
+</style>
+<div id="hotelMap"><label><b>Esquema del hotel por plantas</b><select id="hotelSwitch" aria-label="Switch de la instalación en estrella"><option value="1">Phoenix Contact · 8 puertos</option><option value="2">Weidmüller · 4 puertos</option></select></label>
+<div id="hotelBlocks"></div>
+<small>Los cuadros numerados son equipos E²S. El rayo indica 24 V locales. En estrella, cada línea lleva datos y energía. Los contornos discontinuos indican puertos libres.</small></div>
 <div id="hotelBudget" aria-live="polite"></div>
 <details><summary style="cursor:pointer;font-weight:bold;padding:12px 0">Ajustar distancias y costes</summary>
 <small>Si ya hay 24 V disponibles, introduce solo el coste de conexión. La cabecera incluye el puerto o conversor que enlaza cada cadena con la red. Se presupone que el segundo puerto viene de serie.</small>
@@ -104,7 +116,33 @@ El segundo equipo necesita alimentación local o una salida de potencia en A. El
 <script>
 (()=>{
 const id=x=>document.getElementById('hotel'+x), inputs=[...id('Calc').querySelector('details').querySelectorAll('input[type=number]')], money=x=>x.toLocaleString('es-ES',{style:'currency',currency:'EUR',useGrouping:true});
+function drawHotel(floors,per,size,rows,totals){
+const chosen=+id('Switch').value;
+id('Blocks').innerHTML=[0,chosen].map(i=>{
+const cap=i?(i===1?8:4):size,groups=Math.ceil(per/cap),color=i?'#285581':'#10685d';
+const list=n=>n<=4?Array.from({length:n},(_,k)=>k):[0,1,-1,n-1];
+function group(g){
+if(g<0)return '<center>+ '+(groups-3)+' grupos iguales</center>';
+const used=Math.min(cap,per-g*cap),count=i?cap:used;
+const slots=count<=8?Array.from({length:count},(_,j)=>j):[0,1,2,-1,count-2,count-1];
+const y=i?58:21;
+let lines='',nodes='';
+slots.forEach((j,k)=>{
+const x=51+k*30,active=j<used;
+if(j<0){nodes+='<text x="'+x+'" y="25">…</text>';return}
+if(active)lines+='<path stroke="'+color+'" stroke-width="1.7" fill="none" d="'+(i?'M'+(104+k*10)+' 21 L'+x+' 46':'M34 21 H'+x)+'"/>';
+nodes+='<rect x="'+(x-13)+'" y="'+(y-11)+'" width="26" height="22" rx="4" fill="'+(active?color:'#fff')+'" stroke="'+(active?color:'#8598ac')+'" '+(active?'':'stroke-dasharray="3 2"')+'/>';
+if(active)nodes+='<text x="'+x+'" y="'+(y+4)+'" fill="white" font-size="'+(g*cap+j>=999?9:12)+'">'+(g*cap+j+1)+'</text>';
+if(!i)nodes+='<path transform="translate('+x+' 34)" fill="#b55b00" d="M1 0l-6 8h4l-1 6 7-9H1Z"/>';
+});
+return '<svg viewBox="0 0 286 '+(i?75:52)+'" role="img" aria-label="'+(i?'Switch ':'Cadena ')+(g+1)+' con '+used+' equipos" font-family="system-ui" text-anchor="middle" font-size="12">'+lines+(i?'<rect x="95" y="1" width="96" height="21" rx="4" fill="#192f46"/><text x="143" y="16" fill="white">Switch '+(g+1)+'</text>':'<rect x="2" y="10" width="32" height="22" rx="4" fill="#203647"/><text x="18" y="25" fill="white">SPE</text>')+nodes+'</svg>';
+}
+const plan=list(groups).map(group).join('');
+return '<section><header style="background:'+color+'"><b>'+(i?'Estrella · SPoE':'Cosido · 24 V locales')+'</b><br>'+groups+(i?(groups===1?' switch':' switches'):(groups===1?' cadena':' cadenas'))+' por planta</header>'+list(floors).map(f=>f<0?'<center>+ '+(floors-3)+' plantas iguales</center>':'<div style="border-bottom:3px solid #cad6db;padding:6px;background:#f6fafb"><b>Planta '+(floors-f)+'</b> · '+per+' equipos'+plan+'</div>').join('')+'<footer>'+rows[i][2].toLocaleString('es-ES')+' m de cable en total<br><b>'+money(totals[i])+'</b></footer></section>';
+}).join('');
+}
 function recalc(){
+id('Blocks').innerHTML='';
 const floors=+id('Floors').value, per=+id('Count').value;
 if(['Count','Floors'].some(k=>!id(k).value||!id(k).validity.valid)){id('N').textContent='—';id('Budget').textContent='Introduce valores enteros entre 1 y 1000 para plantas y equipos por planta.';id('Detail').textContent='';return}
 const n=floors*per;
@@ -117,13 +155,14 @@ const ports=i?4:8,q=floors*Math.ceil(per/ports);
 return [name,q+' switch(es) · '+(q*ports-n)+' puertos libres',n*star,q*(i?(q>=10?751.174:822.70):814.27),q*supply,n*pd];
 })];
 const totals=rows.map(r=>Math.round((r[2]*rate+n*end+r[3]+r[4]+r[5])*100)/100);
+drawHotel(floors,per,size,rows,totals);
 id('Budget').innerHTML=rows.map(([name,qty],i)=>{
 const diff=Math.round((totals[i]-totals[0])*100)/100;
 return '<div style="margin:18px 0;overflow-wrap:anywhere"><b>'+name+'</b><br><small>Por planta · '+(i?Math.ceil(per/(i===1?8:4))+(per<=(i===1?8:4)?' switch':' switches'):chains/floors+(chains===floors?' cadena':' cadenas'))+' · '+money(totals[i]/floors)+'</small><br><strong style="font-size:23px">'+money(totals[i])+'</strong><br><small>'+qty.replace("cadena(s)",chains===1?"cadena":"cadenas").replace("switch(es)",qty.startsWith("1 ")?"switch":"switches")+' · '+money(totals[i]/n)+'/equipo</small><div style="margin:7px 0;background:#e4d8d1;border-radius:6px"><div style="height:10px;border-radius:6px;background:'+(i?'#40566a':'#126958')+';width:'+100*totals[i]/Math.max(...totals)+'%"></div></div>'+(i?'<b style="color:'+(diff<0?'#a53020':'#126958')+'">'+(diff===0?'Mismo coste':(diff>0?'Ahorro al coser':'Sobrecoste al coser')+' · '+money(Math.abs(diff))+' ('+(100*Math.abs(diff)/totals[i]).toFixed(1).replace('.',',')+' %)')+'</b>':'')+'</div>';
 }).join('');
 id('Detail').innerHTML=rows.map(([name,q,m,h,p,e],i)=>'<p><b>'+name+'</b><br>'+(i?'Switches':'Cabeceras')+' · '+money(h)+'<br>Alimentación · '+money(p)+'<br>'+(i?'Receptores':'Segundo puerto')+' · '+money(e)+'<br>Cable instalado ('+Number(m.toFixed(2)).toLocaleString('es-ES')+' m) · '+money(m*rate)+'<br>Terminaciones · '+money(n*end)+'</p>').join('');
 }
-id('Calc').addEventListener('input',recalc);id('Reset').onclick=()=>{[id('Count'),id('Floors'),...inputs].forEach(i=>i.value=i.defaultValue);recalc()};recalc();
+id('Calc').addEventListener('input',recalc);id('Reset').onclick=()=>{id('Switch').value='1';[id('Count'),id('Floors'),...inputs].forEach(i=>i.value=i.defaultValue);recalc()};recalc();
 })();
 </script>
 <h3>Opciones para el producto final</h3>
