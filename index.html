@@ -90,8 +90,8 @@ El segundo equipo necesita alimentación local o una salida de potencia en A. El
 <p>Si el controlador con su periferia supera 3,2 W en la entrada, el Phoenix queda descartado. El Weidmüller dispone de 80 W totales. Cuatro salidas de clase 14 a plena carga requerirían 120 W en origen, por lo que hay que verificar cuántas admite simultáneamente.</p>
 <h3>¿Cuánto se ahorra con el cosido a 24 V?</h3>
 <p>Compara la inversión inicial sin IVA para el mismo hotel. Los costes de instalación son <b>supuestos ilustrativos</b>. Sustitúyelos por los del proyecto. Se excluyen el controlador base y la infraestructura común.</p>
-<div class="panel" id="hotelCalc"><label for="hotelCount"><b>Controladores del hotel · <output id="hotelN">40</output></b></label>
-<input id="hotelCount" type="range" min="1" max="200" value="40">
+<div class="panel" id="hotelCalc"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end"><label style="min-width:0;font-weight:600">Plantas<input id="hotelFloors" type="number" inputmode="numeric" min="1" max="1000" step="1" value="4" style="display:block;box-sizing:border-box;font:18px system-ui;background:white;color:#222;padding:9px;border:1px solid #999;border-radius:8px"></label><label style="min-width:0;font-weight:600">Equipos por planta<input id="hotelCount" type="number" inputmode="numeric" min="1" max="1000" step="1" value="10" style="display:block;box-sizing:border-box;font:18px system-ui;background:white;color:#222;padding:9px;border:1px solid #999;border-radius:8px"></label></div>
+<p><strong><output id="hotelN">40</output> equipos en total</strong></p><small>Se supone el mismo número de equipos en cada planta y un cuadro independiente por planta.</small>
 <div id="hotelBudget" aria-live="polite"></div>
 <details><summary style="cursor:pointer;font-weight:bold;padding:12px 0">Ajustar distancias y costes</summary>
 <small>Si ya hay 24 V disponibles, introduce solo el coste de conexión. La cabecera incluye el puerto o conversor que enlaza cada cadena con la red. Se presupone que el segundo puerto viene de serie.</small>
@@ -99,29 +99,31 @@ El segundo equipo necesita alimentación local o una salida de potencia en A. El
 <button type="button" id="hotelReset">Restablecer ejemplo</button></details>
 <details><summary style="cursor:pointer;font-weight:bold;padding:12px 0">Ver desglose de la instalación</summary><div id="hotelDetail"></div></details>
 </div>
-<p>El ahorro se calcula sobre el total de cada estrella SPoE. Se redondean al alza las cadenas y los switches para el hotel completo. Si las plantas tienen cuadros independientes, calcula cada planta por separado y suma los importes.</p>
+<p>El ahorro se calcula sobre el total de cada estrella SPoE. Cada planta redondea al alza sus cadenas y switches. Los puertos libres no se comparten entre plantas. El descuento por volumen se calcula sobre la compra conjunta del hotel.</p>
 <small>Se aplica la tarifa Weidmüller de 751,174 € desde 10 switches. El cálculo económico supone todos los puertos utilizables. Antes de decidir, verifica potencia simultánea, distancias, continuidad ante fallos y precios reales.</small>
 <script>
 (()=>{
-const id=x=>document.getElementById('hotel'+x), inputs=[...id('Calc').querySelectorAll('input[type=number]')], money=x=>x.toLocaleString('es-ES',{style:'currency',currency:'EUR',useGrouping:true});
+const id=x=>document.getElementById('hotel'+x), inputs=[...id('Calc').querySelector('details').querySelectorAll('input[type=number]')], money=x=>x.toLocaleString('es-ES',{style:'currency',currency:'EUR',useGrouping:true});
 function recalc(){
-const n=+id('Count').value;
+const floors=+id('Floors').value, per=+id('Count').value;
+if(['Count','Floors'].some(k=>!id(k).value||!id(k).validity.valid)){id('N').textContent='—';id('Budget').textContent='Introduce valores enteros entre 1 y 1000 para plantas y equipos por planta.';id('Detail').textContent='';return}
+const n=floors*per;
 id('N').textContent=n;
 if(inputs.some(i=>!i.value||!i.validity.valid||+i.value>10000000)){id('Budget').textContent='Revisa los importes y las distancias. La cadena debe tener al menos un equipo y un tamaño entero.';id('Detail').textContent='';return}
 const [size,head,local,first,hop,star,supply,pd,rate,end,extra]=inputs.map(i=>+i.value);
-const chains=Math.ceil(n/size), meters=chains*first+(n-chains)*hop;
+const chains=floors*Math.ceil(per/size), meters=chains*first+(n-chains)*hop;
 const rows=[['Cosido · 24 V',chains+' cadena(s)',meters,chains*head,n*local,n*extra],...['Phoenix Contact','Weidmüller'].map((name,i)=>{
-const ports=i?4:8,q=Math.ceil(n/ports);
+const ports=i?4:8,q=floors*Math.ceil(per/ports);
 return [name,q+' switch(es) · '+(q*ports-n)+' puertos libres',n*star,q*(i?(q>=10?751.174:822.70):814.27),q*supply,n*pd];
 })];
 const totals=rows.map(r=>Math.round((r[2]*rate+n*end+r[3]+r[4]+r[5])*100)/100);
 id('Budget').innerHTML=rows.map(([name,qty],i)=>{
 const diff=Math.round((totals[i]-totals[0])*100)/100;
-return '<div style="margin:18px 0;overflow-wrap:anywhere"><b>'+name+'</b><br><strong style="font-size:23px">'+money(totals[i])+'</strong><br><small>'+qty.replace("cadena(s)",chains===1?"cadena":"cadenas").replace("switch(es)",qty.startsWith("1 ")?"switch":"switches")+' · '+money(totals[i]/n)+'/equipo</small><div style="margin:7px 0;background:#e4d8d1;border-radius:6px"><div style="height:10px;border-radius:6px;background:'+(i?'#40566a':'#126958')+';width:'+100*totals[i]/Math.max(...totals)+'%"></div></div>'+(i?'<b style="color:'+(diff<0?'#a53020':'#126958')+'">'+(diff===0?'Mismo coste':(diff>0?'Ahorro al coser':'Sobrecoste al coser')+' · '+money(Math.abs(diff))+' ('+(100*Math.abs(diff)/totals[i]).toFixed(1).replace('.',',')+' %)')+'</b>':'')+'</div>';
+return '<div style="margin:18px 0;overflow-wrap:anywhere"><b>'+name+'</b><br><small>Por planta · '+(i?Math.ceil(per/(i===1?8:4))+(per<=(i===1?8:4)?' switch':' switches'):chains/floors+(chains===floors?' cadena':' cadenas'))+' · '+money(totals[i]/floors)+'</small><br><strong style="font-size:23px">'+money(totals[i])+'</strong><br><small>'+qty.replace("cadena(s)",chains===1?"cadena":"cadenas").replace("switch(es)",qty.startsWith("1 ")?"switch":"switches")+' · '+money(totals[i]/n)+'/equipo</small><div style="margin:7px 0;background:#e4d8d1;border-radius:6px"><div style="height:10px;border-radius:6px;background:'+(i?'#40566a':'#126958')+';width:'+100*totals[i]/Math.max(...totals)+'%"></div></div>'+(i?'<b style="color:'+(diff<0?'#a53020':'#126958')+'">'+(diff===0?'Mismo coste':(diff>0?'Ahorro al coser':'Sobrecoste al coser')+' · '+money(Math.abs(diff))+' ('+(100*Math.abs(diff)/totals[i]).toFixed(1).replace('.',',')+' %)')+'</b>':'')+'</div>';
 }).join('');
 id('Detail').innerHTML=rows.map(([name,q,m,h,p,e],i)=>'<p><b>'+name+'</b><br>'+(i?'Switches':'Cabeceras')+' · '+money(h)+'<br>Alimentación · '+money(p)+'<br>'+(i?'Receptores':'Segundo puerto')+' · '+money(e)+'<br>Cable instalado ('+Number(m.toFixed(2)).toLocaleString('es-ES')+' m) · '+money(m*rate)+'<br>Terminaciones · '+money(n*end)+'</p>').join('');
 }
-id('Calc').addEventListener('input',recalc);id('Reset').onclick=()=>{[id('Count'),...inputs].forEach(i=>i.value=i.defaultValue);recalc()};recalc();
+id('Calc').addEventListener('input',recalc);id('Reset').onclick=()=>{[id('Count'),id('Floors'),...inputs].forEach(i=>i.value=i.defaultValue);recalc()};recalc();
 })();
 </script>
 <h3>Opciones para el producto final</h3>
