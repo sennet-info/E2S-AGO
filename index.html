@@ -59,11 +59,82 @@
 #speStudy .line span{flex:1;text-align:center;border-bottom:3px solid currentColor}
 #speStudy input{width:100%;accent-color:#b83324}
 #speStudy a{color:#a53020;text-decoration:underline}
+#speStudy .spe-spec{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #d5dfe5;border-radius:10px;overflow:hidden;font-size:14px;line-height:1.35;table-layout:fixed;margin:14px 0}
+#speStudy .spe-spec th{background:#213d50;color:white;font-size:13px;font-weight:650;padding:9px 5px;text-align:right}
+#speStudy .spe-spec th:first-child,#speStudy .spe-spec td:first-child{text-align:left}
+#speStudy .spe-spec td{padding:9px 5px;border-bottom:1px solid #e0e6ea;text-align:right;vertical-align:middle;font-variant-numeric:tabular-nums}
+#speStudy .spe-spec tbody tr:last-child td{border-bottom:0}
+#speStudy .spe-spec tbody tr:nth-child(even){background:#f4f7f8}
+#speStudy .spe-spec .class24{color:#17665f;font-weight:700}
+#speStudy .spe-spec .class54{color:#a24c1c;font-weight:700}
+#speStudy .spe-standard{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+#speStudy .spe-standard>div{background:#f4f7f8;border:1px solid #d6e0e5;border-radius:10px;padding:12px}
+#speStudy .spe-standard strong{display:block;color:#193e51;font-size:16px}
+#speStudy .spe-standard small{display:block;line-height:1.45}
+#speStudy .spe-chip{border:1px solid #e8c0b5;border-radius:12px;background:#fff9f5;padding:14px;margin:12px 0}
+#speStudy .spe-chip strong{color:#a53020}
+#speStudy .spe-block{margin:12px 0;padding:12px;border:1px solid #cadae3;border-radius:10px;background:#f4f8fa}
+#speStudy .spe-block h4{font:bold 16px/1.3 system-ui;margin:0 0 10px;color:#213d50}
+#speStudy .spe-block.power{background:#fff5e8;border-color:#e2c6a9}
+#speStudy .spe-block.power h4{color:#8f4518}
+#speStudy .spe-path{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1.3fr) 18px minmax(0,1fr);align-items:stretch;gap:4px;text-align:center}
+#speStudy .spe-path>div{background:#fff;border:1px solid #9db8c6;border-radius:7px;padding:8px 4px;line-height:1.25;color:#213d50;font-size:13px;overflow-wrap:anywhere}
+#speStudy .spe-path>div strong{display:block;font-size:14px}
+#speStudy .spe-path .spe-path-chip{background:#213d50;color:white;border-color:#213d50}
+#speStudy .spe-path>span{display:grid;place-items:center;font-size:18px;color:#1b627b;font-weight:bold}
+#speStudy .spe-path.powerpath>div{border-color:#d8b28e;color:#86431b}
+#speStudy .spe-path.powerpath>span{color:#a75420}
+#speStudy .spe-path-next{margin:10px 0 0;border-top:1px dashed #c3a17d;padding-top:10px;font-size:14px;color:#7a411b}
+#speStudy .spe-model{background:#f5f8fa;padding:14px;border:1px solid #ccdce4;border-radius:12px;margin:16px 0}
+#speStudy .spe-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+#speStudy .spe-form label{display:flex;flex-direction:column;gap:4px;min-width:0;font:600 13px/1.4 system-ui;color:#264656}
+#speStudy .spe-form select,#speStudy .spe-form input[type=number]{border:1px solid #aebdc6;border-radius:8px;background:#fff;color:#152e3b;padding:9px 7px;font:16px system-ui;min-width:0;width:100%;box-sizing:border-box}
+#speStudy .spe-form .spe-full{grid-column:1/-1}
+#speStudy .spe-key-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+#speStudy .spe-key-results>div{background:#fff;border:1px solid #d1dce4;border-radius:8px;padding:9px;min-width:0}
+#speStudy .spe-key-results small{display:block;font-size:12px;color:#516875;line-height:1.25}
+#speStudy .spe-key-results strong{font-size:clamp(17px,3vw,23px);color:#1b4e63;display:block;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#speStudy .spe-chart-wrap{background:white;border:1px solid #d5dfe5;border-radius:10px;padding:8px;margin-top:12px;min-width:0}
+#speStudy #spePowerChart{display:block;width:100%;height:auto;overflow:visible}
+#speStudy .spe-chart-key{display:flex;flex-wrap:wrap;gap:7px 12px;font-size:12px;color:#455d69;line-height:1.35;margin:7px 0 0}
+#speStudy .spe-chart-key span{display:inline-flex;align-items:center;gap:5px}
+#speStudy .spe-chart-key i{display:inline-block;width:19px;height:3px;background:var(--swatch);border-radius:1px;flex-shrink:0}
+#speStudy .spe-chart-key i.shade{height:9px;background:#f5dfd9;border:1px solid #cfa89d}
+#speStudy .spe-status{border-left:4px solid #17665f;background:#e8f4ef;padding:10px;margin:10px 0;color:#195846;font-size:14px;line-height:1.4}
+#speStudy .spe-status.warn{border-color:#bb422f;background:#ffede8;color:#8f3022}
+#speStudy .spe-model-note{font-size:12px;color:#4e626e;line-height:1.5}
+#speStudy .spe-formula{display:block;color:#355667;font:13px/1.5 system-ui;background:#fff;border:1px solid #d4dfe5;border-radius:6px;padding:8px;overflow-wrap:anywhere}
+#speStudy .spe-sources{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:500px){#speStudy .spe-spec{font-size:12px}#speStudy .spe-spec th{font-size:11px;padding:7px 3px}#speStudy .spe-spec td{padding:8px 3px}#speStudy .spe-model{padding:10px}#speStudy .spe-chart-wrap{padding:4px}#speStudy .spe-path{grid-template-columns:minmax(0,1fr) 13px minmax(0,1.15fr) 13px minmax(0,1fr)}#speStudy .spe-path>div{font-size:11px;padding:7px 3px}#speStudy .spe-path>div strong{font-size:12px}#speStudy .spe-form{gap:9px 8px}#speStudy .spe-key-results>div{padding:8px}#speStudy .spe-key-results small{font-size:11px}}
+
 </style>
 <div class="bar">E²S · Abierto a estudio<button type="button" id="speClose">Cerrar ×</button></div>
 <article>
 <h2 id="speTitle">¿Puede un solo par alimentar toda la cadena?</h2>
 <p>El mismo par de cobre puede transportar datos y energía hasta un equipo. Para alimentar también al siguiente hay que diseñar cómo se entrega esa energía en cada salto.</p>
+
+<h3>Estándares y clases de potencia sobre SPE</h3>
+<div class="spe-standard">
+<div><strong>IEEE 802.3bu-2016</strong><small>PoDL original · clases 0–9 para SPE de 100/1.000 Mbit/s, con perfiles definidos principalmente para automoción y enlaces de menor alcance.</small></div>
+<div><strong>IEEE 802.3cg-2019</strong><small>Extiende PoDL con clases 10–15 (SPoE, tipo E), aplicables a 10BASE-T1L de 10 Mbit/s. Son las relevantes para E²S y edificios.</small></div>
+</div>
+<p>El PoE IEEE 802.3af/at/bt de Ethernet multipar (RJ45) no se conecta directamente a un puerto SPE. En SPoE, el alimentador PSE detecta y clasifica el receptor PD mediante SCCP (en los sistemas con descubrimiento) y limita la entrega de potencia según la clase acordada.</p>
+<table class="spe-spec" aria-label="Clases SPoE para 10BASE-T1L"><thead><tr><th>Clase</th><th>PSE<br>V DC</th><th>I máx.<br>mA</th><th>PD<br>W</th><th>R bucle<br>Ω máx.</th></tr></thead><tbody>
+<tr><td class="class24">10</td><td>20–30</td><td>92</td><td>1,23</td><td>65</td></tr><tr><td class="class24">11</td><td>20–30</td><td>240</td><td>3,2</td><td>25</td></tr><tr><td class="class24">12</td><td>20–30</td><td>632</td><td>8,4</td><td>9,5</td></tr><tr><td class="class54">13</td><td>50–58</td><td>231</td><td>7,7</td><td>65</td></tr><tr><td class="class54">14</td><td>50–58</td><td>600</td><td>20</td><td>25</td></tr><tr><td class="class54">15</td><td>50–58</td><td>1579</td><td>52</td><td>9,5</td></tr>
+</tbody></table>
+<small>Potencia máxima de clase en la interfaz del receptor PD, antes de su conversión DC/DC. No es la potencia de salida de la fuente PSE. Los grupos de tensión nominal son 24 V y 54–55 V. Fuente: <a href="https://www.analog.com/en/resources/reference-designs/circuits-from-the-lab/cn0575.html" target="_blank" rel="noopener">Analog Devices CN0575 · tabla 2</a>.</small>
+<p>El límite de resistencia de bucle incluye los dos conductores del tramo. Cuanta más potencia y corriente demanda la clase, más exigente puede ser el cable. La distancia máxima de datos y la de alimentación deben validarse por separado.</p>
+
+<h3>ADIN2111: el doble puerto seleccionado para E²S</h3>
+<div class="spe-chip"><strong>Limitación de integración · No incorpora un controlador SPoE.</strong><p>El ADIN2111 de Analog Devices integra dos PHY 10BASE-T1L, MAC y switch Ethernet con interfaz SPI al procesador. Permite el cosido de datos, pero no incorpora los circuitos de extracción, negociación, inyección ni reenvío de alimentación. Por sí solo no alimenta el E²S a través del puerto A ni entrega potencia por el puerto B.</p></div>
+<div class="spe-block"><h4>Datos · Función ya integrada</h4>
+<div class="spe-path"><div><strong>SPE A</strong>Acoplamiento</div><span>↔</span><div class="spe-path-chip"><strong>ADIN2111</strong>Switch + 2 PHY</div><span>↔</span><div><strong>SPE B</strong>Acoplamiento</div></div>
+<small style="display:block;text-align:center;margin-top:8px;color:#365b6b">↕ SPI · procesador E²S</small></div>
+<div class="spe-block power"><h4>Potencia · Circuitos adicionales para un receptor SPoE</h4>
+<div class="spe-path powerpath"><div><strong>SPE A</strong>Extracción DC y protección</div><span>→</span><div><strong>PD + SCCP</strong>Ej. LTC9111</div><span>→</span><div><strong>DC/DC</strong>Procesador, I/O y radio</div></div>
+<div class="spe-path-next"><b>Si además se alimenta el nodo siguiente:</b> presupuesto de potencia disponible → salida controlada / PSE (p. ej. LTC4296-1), protecciones y acoplamiento de continua en SPE B. Una implementación de reenvío compatible debe verificarse en cada salto.</div></div>
+<p><b>Impacto en el hardware:</b> más componentes, área de PCB, protección de entrada, disipación térmica, control de arranque y pruebas de compatibilidad eléctrica/EMC. La alimentación encadenada también añade consumo acumulado y dependencias entre nodos. Un receptor aislado requiere su etapa de conversión y aislamiento conforme a la arquitectura elegida.</p>
+<p class="spe-sources">Referencias: <a href="https://www.analog.com/en/products/adin2111.html" target="_blank" rel="noopener">ADIN2111</a> · <a href="https://www.analog.com/en/products/ltc9111.html" target="_blank" rel="noopener">Controlador PD LTC9111</a> · <a href="https://www.analog.com/en/products/ltc4296-1.html" target="_blank" rel="noopener">Controlador PSE LTC4296-1</a> · <a href="https://www.analog.com/en/resources/evaluation-hardware-and-software/evaluation-boards-kits/ad-apardpfw-sl.html" target="_blank" rel="noopener">Diseño de referencia con reenvío de potencia</a>.</p>
 <h3>Qué ocurre en el «cosido» de equipos</h3>
 <p>En 10BASE-T1L cada tramo une dos puertos. Aunque el cableado parezca un bus, cada controlador recibe las tramas Ethernet y las reenvía por su segundo puerto.</p>
 <div class="panel">
@@ -74,6 +145,80 @@
 El segundo equipo necesita alimentación local o una salida de potencia en A. El esquema supone que A permanece encendido.</div>
 <p>El PoE convencional de RJ45 y la alimentación sobre un solo par (PoDL o SPoE) requieren interfaces diferentes. En SPoE, la fuente (PSE) y el receptor (PD) deben ser compatibles en tensión y clase de potencia. Un switch de datos como el ADIN2111 por sí solo no transfiere corriente entre puertos.</p>
 <p>Para alimentar en cascada se puede combinar una entrada PD y una salida PSE con control de potencia, protección y conversión. Cada nodo consume parte de lo recibido. El primer tramo soporta la demanda de toda la cadena y un fallo intermedio puede dejar sin servicio a los equipos posteriores.</p>
+
+<h3>Potencia que llega al equipo según la distancia</h3>
+<p>La siguiente simulación permite ver la pérdida en el cobre y el límite de resistencia de cada clase. Dentro de un canal conforme, la potencia de diseño de la clase se mantiene hasta su límite; fuera de ese límite no se garantiza la alimentación. La curva eléctrica también disminuye con la distancia.</p>
+<div class="spe-model" id="spePowerModel">
+<div class="spe-form">
+<label class="spe-full" for="spePowerClass">Clase SPoE<select id="spePowerClass">
+<option value="10">Clase 10 · 1,23 W PD · 24 V</option><option value="11">Clase 11 · 3,2 W PD · 24 V</option><option value="12">Clase 12 · 8,4 W PD · 24 V</option><option value="13">Clase 13 · 7,7 W PD · 54–55 V</option><option value="14" selected>Clase 14 · 20 W PD · 54–55 V</option><option value="15">Clase 15 · 52 W PD · 54–55 V</option>
+</select></label>
+<label for="spePowerArea">Sección de cobre (mm²)<input id="spePowerArea" type="number" inputmode="decimal" min="0.08" max="4" step="any" value="0.5"></label>
+<label for="spePowerTemp">Temperatura cobre (°C)<input id="spePowerTemp" type="number" inputmode="decimal" min="-20" max="100" step="any" value="20"></label>
+<label for="spePowerEff">Rendimiento DC/DC (%)<input id="spePowerEff" type="number" inputmode="decimal" min="1" max="100" step="any" value="85"></label>
+<label for="spePowerDemand">Demanda del equipo (W)<input id="spePowerDemand" type="number" inputmode="decimal" min="0.1" max="100" step="any" value="10"></label>
+<label for="spePowerDistance" class="spe-full">Distancia del tramo · <b id="spePowerDistanceLabel">200 m</b><input id="spePowerDistance" type="range" min="0" max="1000" step="10" value="200"></label>
+</div>
+<div class="spe-key-results" aria-live="polite">
+<div><small>Resistencia del bucle</small><strong id="spePowerR">—</strong></div>
+<div><small>Alcance teórico por resistencia</small><strong id="spePowerReach">—</strong></div>
+<div><small>Potencia eléctrica teórica al receptor</small><strong id="spePowerIdeal">—</strong></div>
+<div><small>Potencia útil de diseño tras DC/DC</small><strong id="spePowerUseful">—</strong></div>
+</div>
+<div id="spePowerStatus" class="spe-status" aria-live="polite"></div>
+<div class="spe-chart-wrap">
+<svg id="spePowerChart" viewBox="0 0 640 325" role="img" aria-labelledby="spePowerChartTitle spePowerChartDesc" xmlns="http://www.w3.org/2000/svg"><title id="spePowerChartTitle">Potencia frente a distancia del cable SPE</title><desc id="spePowerChartDesc">Curva interactiva para la clase seleccionada.</desc></svg>
+<div class="spe-chart-key"><span><i style="--swatch:#1c7194"></i> Máximo eléctrico ideal en PD</span><span><i style="--swatch:#15765f"></i> Diseño útil después del DC/DC</span><span><i style="--swatch:#aa541b"></i> Demanda del equipo</span><span><i class="shade"></i> Fuera del límite de resistencia</span></div>
+</div>
+<table class="spe-spec" aria-label="Potencia comparada por distancia"><thead><tr><th>Tramo<br>m</th><th>R bucle<br>Ω</th><th>Máx. ideal<br>W en PD</th><th>Útil diseño<br>W</th></tr></thead><tbody id="spePowerTable"></tbody></table>
+<div class="spe-model-note">
+<b>Modelo:</b> cobre ideal a tensión mínima PSE de la clase (20 o 50 V), sección y temperatura indicadas; no se incluyen resistencias de conectores, acoplamiento ni protecciones. La demanda de 10 W y el rendimiento del 85 % son hipótesis editables, no consumos medidos de E²S.
+<code class="spe-formula">R = 2 × 0,0175 × [1 + 0,00393 × (T − 20)] × L / S<br>I* = min(I máx. clase, V PSE / (2 × R))<br>P eléctrica ideal = I* × (V PSE − I* × R)<br>P útil de diseño = min(P eléctrica ideal, P PD clase) × rendimiento</code>
+I* es la corriente que maximiza la entrega en este modelo, no la corriente real del equipo. No se asigna potencia útil de diseño cuando R supera el límite de la clase. La curva ideal fuera de ese límite solo ilustra las pérdidas, no representa compatibilidad ni disponibilidad garantizada. Verificar resistencia máxima real del cable instalado, tensión mínima del PD, arranque, presupuesto conjunto del switch y especificación del enlace de datos.
+</div></div>
+<p><b>Ejemplo de E²S:</b> con cobre de 0,5 mm² a 20 °C, un tramo de 100 m tiene 7 Ω de bucle y uno de 200 m tiene 14 Ω. La clase 12 (9,5 Ω máximo) ya queda fuera del límite a 200 m; la clase 14 (25 Ω máximo) aún puede cumplir por resistencia a esa distancia. Por ello, 100–200 m no descartan siempre SPoE: la elección de clase, cable y electrónica receptora es determinante.</p>
+<script>
+(function(){
+const cls={10:[20,.092,1.23,65],11:[20,.240,3.2,25],12:[20,.632,8.4,9.5],13:[50,.231,7.7,65],14:[50,.600,20,25],15:[50,1.579,52,9.5]};
+const e=n=>document.getElementById('spePower'+n), f=(v,d=2)=>v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}), chart=e('Chart');
+const form=e('Model'), nums=['Area','Temp','Eff','Demand'].map(e);
+function render(){
+if(nums.some(n=>n.value===''||!n.validity.valid)){
+for(const k of ['R','Reach','Ideal','Useful'])e(k).textContent='—';
+e('Status').className='spe-status warn';e('Status').textContent='Revisa la sección, la temperatura, el rendimiento y la demanda.';e('Table').innerHTML='';chart.innerHTML='<title id="spePowerChartTitle">Potencia frente a distancia</title><desc id="spePowerChartDesc">Introduce datos válidos para simular.</desc>';return}
+const [v,imax,pmax,rmax]=cls[e('Class').value],[area,temp,eff,demand]=nums.map(n=>+n.value), eta=eff/100,
+metres=+e('Distance').value, resistancePerM=2*.0175*(1+.00393*(temp-20))/area, reach=rmax/resistancePerM;
+function point(m){const r=m*resistancePerM,i=Math.min(imax,r>0?v/(2*r):imax),ideal=i*(v-i*r),ok=r<=rmax+1e-9;return{r,i,ideal,ok,useful:ok?Math.min(pmax,ideal)*eta:null}}
+const q=point(metres);
+e('DistanceLabel').textContent=f(metres,0)+' m';e('R').textContent=f(q.r)+' Ω';e('Reach').textContent=f(Math.floor(reach),0)+' m';
+e('Ideal').textContent=f(q.ideal)+' W';e('Useful').textContent=q.ok?f(q.useful)+' W':'No calificado';
+const compatible=q.ok&&q.useful>=demand;
+e('Status').className='spe-status'+(compatible?'':' warn');e('Status').textContent=!q.ok?'La resistencia supera los '+f(rmax,rmax%1?1:0)+' Ω de la clase. No se garantiza SPoE.':q.useful<demand?'Dentro del límite de cable, pero faltan '+f(demand-q.useful)+' W respecto a la demanda indicada.':'Margen de potencia estimado: '+f(q.useful-demand)+' W. Cumple por resistencia en el modelo; pendiente de validar el resto del canal y el consumo de arranque.';
+e('Table').innerHTML=[100,200,500,1000].map(m=>{const x=point(m);return '<tr><td>'+f(m,0)+'</td><td>'+f(x.r)+'</td><td>'+f(x.ideal)+'</td><td style="color:'+(x.ok?'#17665f':'#a53020')+'">'+(x.ok?f(x.useful):'Fuera clase')+'</td></tr>'}).join('');
+const w=Math.max(230,Math.min(800,Math.round(chart.clientWidth||640))),compact=w<460,h=compact?260:320,x0=compact?34:45,x1=w-13,y0=20,y1=h-36;
+const val=Math.max(v*imax,demand,pmax*eta),step=val<=3?.5:val<=10?2:val<=30?5:val<=60?10:20,ymax=Math.ceil(val/step)*step;
+const X=m=>x0+(x1-x0)*m/1000,Y=p=>y1-(y1-y0)*p/ymax;
+const path=(end,func,start=0)=>{if(end<start||end-start<1e-6)return '';let d='';const segments=Math.max(1,Math.ceil((end-start)/10));for(let j=0;j<=segments;j++){let m=start+(end-start)*j/segments;d+=(j?' L':'M')+X(m).toFixed(2)+' '+Y(func(m)).toFixed(2)}return d};
+let s='<title id="spePowerChartTitle">Potencia frente a distancia SPE</title><desc id="spePowerChartDesc">Clase '+e('Class').value+'. El límite por resistencia es '+f(Math.floor(reach),0)+' metros. La potencia útil de diseño a la distancia seleccionada es '+(q.ok?f(q.useful)+' vatios':'no calificada')+'.</desc>';
+if(reach<1000)s+='<rect x="'+X(reach)+'" y="'+y0+'" width="'+(x1-X(reach))+'" height="'+(y1-y0)+'" fill="#f5dfd9" opacity=".8"/>';
+for(let k=0;k<=ymax+1e-8;k+=step){const y=Y(k);s+='<path d="M'+x0+' '+y+' H'+x1+'" stroke="#dbe4e9" stroke-width="1"/><text x="'+(x0-6)+'" y="'+(y+4)+'" text-anchor="end">'+f(k,k%1?1:0)+'</text>'}
+const ticks=compact?[0,250,500,750,1000]:[0,200,400,600,800,1000];
+for(const m of ticks){const x=X(m);s+='<path d="M'+x+' '+y0+' V'+y1+'" stroke="#e0e8ec"/><text x="'+x+'" y="'+(y1+16)+'" text-anchor="'+(m===0?'start':m===1000?'end':'middle')+'">'+m+'</text>'}
+const limit=Math.min(1000,reach);
+s+='<path d="M'+x0+' '+y0+' V'+y1+' H'+x1+'" fill="none" stroke="#69818e"/><text x="'+x0+'" y="12" font-weight="bold">W</text><text x="'+x1+'" y="'+(h-3)+'" text-anchor="end">Distancia (m)</text>';
+s+='<path d="'+path(limit,m=>point(m).ideal)+'" fill="none" stroke="#1c7194" stroke-width="2.8"/>';
+if(reach<1000)s+='<path d="'+path(1000,m=>point(m).ideal,reach)+'" fill="none" stroke="#1c7194" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M'+X(reach)+' '+y0+' V'+y1+'" stroke="#a64b37" stroke-width="1.5" stroke-dasharray="4 3"/>';
+s+='<path d="'+path(limit,m=>Math.min(pmax,point(m).ideal)*eta)+'" fill="none" stroke="#15765f" stroke-width="3"/><path d="M'+x0+' '+Y(demand)+' H'+x1+'" stroke="#aa541b" stroke-width="2" stroke-dasharray="6 4"/>';
+s+='<path d="M'+X(metres)+' '+y0+' V'+y1+'" stroke="#465b69" stroke-width="1.3" stroke-dasharray="3 4"/><circle cx="'+X(metres)+'" cy="'+Y(q.ideal)+'" r="4.3" fill="#1c7194" stroke="white" stroke-width="1.5"/>';
+if(q.ok)s+='<circle cx="'+X(metres)+'" cy="'+Y(q.useful)+'" r="4.3" fill="#15765f" stroke="white" stroke-width="1.5"/>';
+chart.setAttribute('viewBox','0 0 '+w+' '+h);chart.setAttribute('font-family','system-ui,sans-serif');chart.setAttribute('font-size',compact?'10':'12');chart.setAttribute('fill','#46616e');chart.innerHTML=s;
+}
+form.addEventListener('input',render);form.addEventListener('change',render);
+document.getElementById('speOpen').addEventListener('click',()=>requestAnimationFrame(render));
+window.addEventListener('resize',()=>{if(document.getElementById('speStudy').open)render()});
+render();
+})();
+</script>
 <h3>¿Qué cambia al pasar de 100 a 200 m?</h3>
 <p>La corriente recorre dos conductores. Al duplicar la longitud con la misma sección y corriente, se duplican tanto la caída de tensión como la potencia disipada. Un enlace de datos de hasta 1 km en cable adecuado no garantiza potencia útil a esa distancia.</p>
 <div class="panel">
